@@ -1,9 +1,3 @@
 Flask>=3.0,<4.0
 gunicorn>=22.0,<24.0
-```[span_0](start_span)[span_0](end_span)
-
-**Après (ce que tu dois mettre) :**
-```text
-Flask>=3.0,<4.0
-gunicorn>=22.0,<24.0
 flet
