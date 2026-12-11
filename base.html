@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ app_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brandmark">MF</div><div><b>MA FORCE</b><small>@ 2028 · UVIRA</small></div></div>
+<div class="nav-label">PRINCIPAL</div>
+<a href="{{ url_for('dashboard') }}">▦ Tableau de bord</a>
+<div class="nav-label">GESTION</div>
+<a href="{{ url_for('beneficiaries') }}">♟ Bénéficiaires</a>
+<a href="{{ url_for('families') }}">⌂ Familles</a>
+<a href="{{ url_for('donors') }}">♡ Donateurs</a>
+<a href="{{ url_for('donations') }}">🎁 Dons & preuves</a>
+{% if current_user.role in ['admin','coordinator'] %}
+<div class="nav-label">TERRITOIRE</div>
+<a href="{{ url_for('communes') }}">◎ Communes</a>
+<a href="{{ url_for('quartiers') }}">⌖ Quartiers</a>
+{% endif %}
+{% if current_user.role == 'admin' %}
+<div class="nav-label">ADMINISTRATION</div>
+<a href="{{ url_for('users') }}">♙ Utilisateurs</a>
+{% endif %}
+{% if current_user.role in ['admin','coordinator'] %}
+<div class="nav-label">ANALYSE</div>
+<a href="{{ url_for('reports') }}">▤ Rapports</a>
+<a href="{{ url_for('history') }}">◷ Historique</a>
+<a href="{{ url_for('validations') }}">☑ Validations</a>
+{% endif %}
+{% if current_user.role == 'admin' %}<a href="{{ url_for('settings') }}">⚙ Paramètres</a>{% endif %}
+<div class="sidebar-bottom"><span>{{ current_user.full_name }}</span><small>{{ current_user.role|capitalize }}</small>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="logout">Déconnexion ↗</button></form></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button><strong>{% block page_title %}Tableau de bord{% endblock %}</strong><span class="userbadge">{{ current_user.full_name[:2]|upper }}</span></header>
+<div class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div></main></div>
+{% else %}
+<div class="auth-shell">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}{% block auth %}{% endblock %}</div>
+{% endif %}
+<script>
+document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm(f.dataset.confirm))e.preventDefault()}));
+</script>
+</body></html>

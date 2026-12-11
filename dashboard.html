@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<div class="page-heading"><div><h1>Tableau de bord</h1><p>Vue générale · Uvira, Sud-Kivu</p></div><a class="primary linkbtn" href="{{ url_for('donations') }}">＋ Enregistrer un don</a></div><div class="stats">
+<div class="stat"><span class="ico blue">◎</span><div><b>{{ stats.communes }}</b><small>Communes</small></div></div>
+<div class="stat"><span class="ico teal">♙</span><div><b>{{ stats.agents }}</b><small>Agents actifs</small></div></div>
+<div class="stat"><span class="ico navy">♟</span><div><b>{{ stats.beneficiaries }}</b><small>Bénéficiaires</small></div></div>
+<div class="stat"><span class="ico gold">⌂</span><div><b>{{ stats.families }}</b><small>Familles</small></div></div>
+<div class="stat"><span class="ico teal">♡</span><div><b>{{ stats.donors }}</b><small>Donateurs</small></div></div>
+<div class="stat"><span class="ico blue">🎁</span><div><b>{{ stats.donations }}</b><small>Dons enregistrés</small></div></div>
+<div class="stat"><span class="ico gold">⌛</span><div><b>{{ stats.pending }}</b><small>En attente</small></div></div>
+<div class="stat"><span class="ico green">✓</span><div><b>{{ stats.validated }}</b><small>Validés</small></div></div></div>
+<div class="panel"><div class="panel-head"><h2>Dons récents</h2><a href="{{ url_for('donations') }}">Voir tout →</a></div><div class="table-wrap"><table><thead><tr><th>Référence</th><th>Bénéficiaire / famille</th><th>Catégorie</th><th>Montant</th><th>Statut</th></tr></thead><tbody>{% for d in recent %}<tr><td>{{ d.reference }}</td><td>{{ d.recipient }}</td><td>{{ d.category }}</td><td>{{ "%.2f"|format(d.amount) }} {{ d.currency }}</td><td><span class="pill {{ 'ok' if d.status=='Validé' else 'bad' if d.status=='Rejeté' else 'wait' }}">{{ d.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">Aucun don enregistré pour le moment.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}
